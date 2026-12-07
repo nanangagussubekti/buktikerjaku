@@ -30,7 +30,6 @@ h2 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;pla
 .period-toggle button{border:0;cursor:pointer;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:700;font-family:inherit;background:transparent;color:var(--mut);transition:.2s}
 .period-toggle button:hover{color:var(--txt)}
 .period-toggle button.on{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;box-shadow:0 5px 16px -5px rgba(37,99,235,.6)}
-/* tombol home */
 .home{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);text-decoration:none;flex-shrink:0;transition:.2s;box-shadow:var(--sh)}
 .home:hover{color:var(--acc);border-color:var(--acc);background:var(--soft)}
 .home svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -132,7 +131,7 @@ td small{display:block;color:var(--mut);font-size:11px}
     </a>
     <div>
       <h1>Realisasi APBD Kab. Tulungagung 2026</h1>
-      <p class="sub">Data s.d. <span id="periodLabel">Oktober 2026</span> · 53 OPD</p>
+      <p class="sub">Data s.d. <span id="periodLabel">November 2026</span> · 53 OPD</p>
     </div>
   </div>
   <div class="period-toggle" id="periodToggle">
@@ -140,7 +139,8 @@ td small{display:block;color:var(--mut);font-size:11px}
     <button data-p="jul">Juli</button>
     <button data-p="aug">Agustus</button>
     <button data-p="sep">September</button>
-    <button data-p="okt" class="on">Oktober</button>
+    <button data-p="okt">Oktober</button>
+    <button data-p="nov" class="on">November</button>
   </div>
 </header>
 
@@ -167,7 +167,7 @@ td small{display:block;color:var(--mut);font-size:11px}
 
 <section id="riwayat">
 <h2><i>3</i>Riwayat Perubahan Pagu Anggaran</h2>
-<div class="tip"><b>Apa artinya?</b> Menampilkan perubahan pagu anggaran setiap OPD dari <b>Juni → Juli → Agustus → September → Oktober 2026</b>. Grafik menampilkan 10 OPD dengan perubahan absolut terbesar. Klik judul kolom tabel untuk mengurutkan.</div>
+<div class="tip"><b>Apa artinya?</b> Menampilkan perubahan pagu anggaran setiap OPD dari <b>Juni → Juli → Agustus → September → Oktober → November 2026</b>. Grafik menampilkan 10 OPD dengan perubahan absolut terbesar. Klik judul kolom tabel untuk mengurutkan.</div>
 <div class="card">
   <div class="ss" id="riwayatStats"></div>
   <div class="cw" style="height:540px"><canvas id="riwayatChart"></canvas></div>
@@ -220,7 +220,7 @@ td small{display:block;color:var(--mut);font-size:11px}
 
 <script>
 /* ============================================================
-   DATA LIMA PERIODE — Juni, Juli, Agustus, September, Oktober 2026
+   DATA ENAM PERIODE — Juni, Juli, Agustus, September, Oktober, November 2026
    ============================================================ */
 const DATA_ALL = {
   jun: {
@@ -512,6 +512,64 @@ const DATA_ALL = {
       ["Kecamatan Tulungagung",31040329968,18086045882,58.27],
       ["Badan Kesatuan Bangsa dan Politik",16592114400,12584848466,75.85]
     ]
+  },
+  nov: {
+    label: "November 2026", target: 91.67, bulan: "November", bulanAngka: 11,
+    raw: [
+      ["Dinas Pendidikan",885014121207,448377841238,81.39],
+      ["Dinas Kesehatan",910396094042,803282680216,90.38],
+      ["Dinas Pekerjaan Umum dan Penataan Ruang",354145736130,185722991622.98,60.00],
+      ["Dinas Perumahan dan Kawasan Permukiman",31284595388,17786129483,75.83],
+      ["Dinas Lingkungan Hidup",38992483298,26870137928,80.00],
+      ["Badan Penanggulangan Bencana Daerah",9416233766,6143388102,70.35],
+      ["Satuan Polisi Pamong Praja",15405926708,12381559269,82.48],
+      ["Dinas Pemadam Kebakaran dan Penyelamatan",12378547937,6152979124,57.64],
+      ["Dinas Sosial",14477915502,10704430197,73.94],
+      ["Dinas Tenaga Kerja dan Transmigrasi",13104073481,8755043815,82.11],
+      ["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17944187547,13317682811,77.00],
+      ["Dinas Ketahanan Pangan",8076478066,6321466510,88.27],
+      ["Dinas Kependudukan dan Pencatatan Sipil",10755894062,8546432714,88.00],
+      ["Dinas Pemberdayaan Masyarakat dan Desa",15505076202,11346517858,75.00],
+      ["Dinas Perhubungan",66947597548,44242816541,76.61],
+      ["Dinas Komunikasi dan Informatika",14017661064.5,8170496013,58.29],
+      ["Dinas Koperasi dan Usaha Mikro",9050674823,7108653586,85.28],
+      ["Dinas Penanaman Modal dan PTSP",5696972114,3688660552,66.50],
+      ["Dinas Pemuda dan Olahraga",19959296182,14702600313,73.66],
+      ["Dinas Kebudayaan dan Pariwisata",18438481089,12913821114,70.04],
+      ["Dinas Perpustakaan dan Kearsipan",6542135576,4932213654,75.39],
+      ["Dinas Perikanan",8912470079,6521656619,74.04],
+      ["Dinas Pertanian",21121843063,11459791932,54.26],
+      ["Dinas Peternakan dan Kesehatan Hewan",15159432410,11907931386,84.35],
+      ["Dinas Perindustrian dan Perdagangan",30197094503,22888184259,86.81],
+      ["Sekretariat Daerah",101988535556,75732750064,63.30],
+      ["Sekretariat DPRD",97366440283,78540122559,84.60],
+      ["Badan Perencanaan Pembangunan Daerah",18788148170,14830594080,80.60],
+      ["Badan Pengelolaan Keuangan dan Aset Daerah",514113287780.11,260280880570,50.63],
+      ["Badan Pendapatan Daerah",36030878108,26225191199,83.36],
+      ["Badan Kepegawaian dan Pengembangan SDM",13008227059,10350778120,86.76],
+      ["Badan Riset dan Inovasi Daerah",4413159542,3075880606,85.38],
+      ["Inspektorat Daerah",16468339660,11449850922,69.53],
+      ["Kecamatan Bandung",3798647270,2901357517,78.56],
+      ["Kecamatan Besuki",2978159771,2386800167,85.00],
+      ["Kecamatan Boyolangu",3056248266,2437907718,86.08],
+      ["Kecamatan Campurdarat",3183258966,2643367780,86.51],
+      ["Kecamatan Gondang",4265754684,3425050728,86.30],
+      ["Kecamatan Kalidawir",3409394855,2742268957,85.00],
+      ["Kecamatan Karangrejo",3806703886,3108771146,82.67],
+      ["Kecamatan Kauman",3706487186,2543044818,77.44],
+      ["Kecamatan Kedungwaru",3663811819,2811849445,79.39],
+      ["Kecamatan Ngantru",3092406237,2519482925,82.00],
+      ["Kecamatan Ngunut",3822401957,2621384855,68.58],
+      ["Kecamatan Pagerwojo",3681819470,2828923911,76.97],
+      ["Kecamatan Pakel",3571682584,2908887175,81.44],
+      ["Kecamatan Pucanglaban",3594325429,2587427811,71.99],
+      ["Kecamatan Rejotangan",3561646668,2782215498,80.99],
+      ["Kecamatan Sendang",3141609997,2528002425,80.47],
+      ["Kecamatan Sumbergempol",3361423316,2637039955,79.55],
+      ["Kecamatan Tanggunggunung",3616444644,2855400166,90.00],
+      ["Kecamatan Tulungagung",31040329968,21618144273,72.00],
+      ["Badan Kesatuan Bangsa dan Politik",16891750400,13771171360,92.18]
+    ]
   }
 };
 
@@ -526,7 +584,7 @@ const kat = n => /^Sekretariat/.test(n) ? "Sekretariat" : /^Kecamatan/.test(n) ?
 
 /* ================= STATE ================= */
 const state = {
-  period: "okt",
+  period: "nov",
   shareAll: false,
   sort: { k:"all", q:"", s:"keu", dir:-1 },
   chartInstance: null
@@ -547,22 +605,22 @@ function buildData(period) {
 
 function getRiwayat() {
   const map = {};
-  DATA_ALL.sep.raw.forEach(([n]) => { map[n] = { n, jun:0, jul:0, aug:0, sep:0, okt:0 }; });
-  ["jun","jul","aug","sep","okt"].forEach(per => {
+  DATA_ALL.nov.raw.forEach(([n]) => { map[n] = { n, jun:0, jul:0, aug:0, sep:0, okt:0, nov:0 }; });
+  ["jun","jul","aug","sep","okt","nov"].forEach(per => {
     DATA_ALL[per].raw.forEach(([n,p]) => {
       if (map[n]) map[n][per] = p;
     });
   });
   return Object.values(map).map(d => ({
     ...d,
-    delta: d.okt - d.jun,
-    pct: d.jun ? (d.okt - d.jun)/d.jun*100 : 0,
-    absDelta: Math.abs(d.okt - d.jun)
+    delta: d.nov - d.jun,
+    pct: d.jun ? (d.nov - d.jun)/d.jun*100 : 0,
+    absDelta: Math.abs(d.nov - d.jun)
   }));
 }
 
 let D = [];
-let TARGET = 83.33;
+let TARGET = 91.67;
 
 function st(v) {
   return v >= TARGET-10 ? ["ok","Sesuai target","var(--ok)"]
@@ -670,8 +728,8 @@ function renderRiwayat() {
   const RIWAYAT = getRiwayat();
 
   const tot = per => RIWAYAT.reduce((s,d) => s + d[per], 0);
-  const totalJun = tot("jun"), totalJul = tot("jul"), totalAug = tot("aug"), totalSep = tot("sep"), totalOkt = tot("okt");
-  const totalDelta = totalOkt - totalJun;
+  const totalJun = tot("jun"), totalJul = tot("jul"), totalAug = tot("aug"), totalSep = tot("sep"), totalOkt = tot("okt"), totalNov = tot("nov");
+  const totalDelta = totalNov - totalJun;
   const naik = RIWAYAT.filter(d => d.delta > 0).length;
   const turun = RIWAYAT.filter(d => d.delta < 0).length;
   const tetap = RIWAYAT.filter(d => d.delta === 0).length;
@@ -682,8 +740,9 @@ function renderRiwayat() {
     <div><small>Total Pagu Agustus</small><strong>${rp(totalAug)}</strong><span>${(totalAug-totalJul>=0?'+':'')}${rp(totalAug-totalJul)} vs Juli</span></div>
     <div><small>Total Pagu September</small><strong>${rp(totalSep)}</strong><span>${(totalSep-totalAug>=0?'+':'')}${rp(totalSep-totalAug)} vs Agustus</span></div>
     <div><small>Total Pagu Oktober</small><strong>${rp(totalOkt)}</strong><span>${(totalOkt-totalSep>=0?'+':'')}${rp(totalOkt-totalSep)} vs September</span></div>
-    <div><small>Perubahan Total Jun→Okt</small><strong style="color:${totalDelta>=0?'var(--ok)':'var(--bad)'}">${(totalDelta>=0?'+':'')}${rp(totalDelta)}</strong><span>${((totalDelta/totalJun)*100).toFixed(2).replace('.',',')}% dari pagu Juni</span></div>
-    <div><small>OPD Naik / Turun / Tetap</small><strong>${naik} / ${turun} / ${tetap}</strong><span>dari 53 OPD (Jun→Okt)</span></div>
+    <div><small>Total Pagu November</small><strong>${rp(totalNov)}</strong><span>${(totalNov-totalOkt>=0?'+':'')}${rp(totalNov-totalOkt)} vs Oktober</span></div>
+    <div><small>Perubahan Total Jun→Nov</small><strong style="color:${totalDelta>=0?'var(--ok)':'var(--bad)'}">${(totalDelta>=0?'+':'')}${rp(totalDelta)}</strong><span>${((totalDelta/totalJun)*100).toFixed(2).replace('.',',')}% dari pagu Juni</span></div>
+    <div><small>OPD Naik / Turun / Tetap</small><strong>${naik} / ${turun} / ${tetap}</strong><span>dari 53 OPD (Jun→Nov)</span></div>
   `;
 
   const top10 = [...RIWAYAT].sort((a,b) => b.absDelta - a.absDelta).slice(0,10).reverse();
@@ -702,7 +761,8 @@ function renderRiwayat() {
           { label: "Juli",       data: top10.map(d => d.jul), backgroundColor: "rgba(167,139,250,.75)", borderColor: "#a78bfa", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 },
           { label: "Agustus",    data: top10.map(d => d.aug), backgroundColor: "rgba(251,191,36,.8)",   borderColor: "#fbbf24", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 },
           { label: "September",  data: top10.map(d => d.sep), backgroundColor: "rgba(52,211,153,.85)",  borderColor: "#34d399", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 },
-          { label: "Oktober",    data: top10.map(d => d.okt), backgroundColor: "rgba(239,68,68,.85)",   borderColor: "#ef4444", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 }
+          { label: "Oktober",    data: top10.map(d => d.okt), backgroundColor: "rgba(239,68,68,.85)",   borderColor: "#ef4444", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 },
+          { label: "November",   data: top10.map(d => d.nov), backgroundColor: "rgba(139,92,246,.9)",   borderColor: "#8b5cf6", borderWidth: 1, borderRadius: 3, maxBarThickness: 9 }
         ]
       },
       options: {
@@ -720,7 +780,7 @@ function renderRiwayat() {
               label: c => ` ${c.dataset.label}: ${rp(c.raw)}`,
               afterBody: c => {
                 const d = top10[c[0].dataIndex];
-                return [`Δ Jun→Okt: ${(d.delta>=0?'+':'')}${rp(d.delta)}`, `Pct: ${(d.pct>=0?'+':'')}${d.pct.toFixed(2).replace('.',',')}%`];
+                return [`Δ Jun→Nov: ${(d.delta>=0?'+':'')}${rp(d.delta)}`, `Pct: ${(d.pct>=0?'+':'')}${d.pct.toFixed(2).replace('.',',')}%`];
               }
             }
           }
@@ -757,7 +817,8 @@ function renderRiwayatTable(RIWAYAT) {
     ["aug","Pagu Agustus","r"],
     ["sep","Pagu September","r"],
     ["okt","Pagu Oktober","r"],
-    ["delta","Δ Jun→Okt","r"],
+    ["nov","Pagu November","r"],
+    ["delta","Δ Jun→Nov","r"],
     ["pct","% Perubahan","r"]
   ];
 
@@ -775,6 +836,7 @@ function renderRiwayatTable(RIWAYAT) {
       <td class="r">${rp(d.aug)}</td>
       <td class="r">${rp(d.sep)}</td>
       <td class="r">${rp(d.okt)}</td>
+      <td class="r">${rp(d.nov)}</td>
       <td class="r" style="color:${color};font-weight:700">${sign}${rp(d.delta)}</td>
       <td class="r" style="color:${color};font-weight:700">${sign}${d.pct.toFixed(2).replace('.',',')}%</td>
     </tr>`;
