@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Realisasi APBD Kab. Tulungagung 2026 (Presentasi)</title>
+<style>
+:root{--bg1:#0b1530;--bg2:#12306b;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);--txt:#eef3ff;--mut:#a9b8d8;--acc:#5aa2ff;--acc2:#22d3ee;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--vio:#a78bfa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:radial-gradient(1100px 600px at 12% -10%,#2150b8 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#6d3fd1 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:90}
+#prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .4s;z-index:80}
+.deck{position:fixed;inset:0;top:env(safe-area-inset-top,0px);bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.slide{position:absolute;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s,transform .45s,visibility .45s;padding:clamp(18px,4vw,44px) clamp(14px,4vw,56px) 30px}
+.slide.on{opacity:1;visibility:visible;transform:none}.slide.prev{transform:translateX(-40px)}
+.in{max-width:1120px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+h1{font-size:clamp(28px,5.4vw,56px);letter-spacing:-1.5px;line-height:1.08;margin:12px 0}
+h2{font-size:clamp(22px,3.4vw,34px);letter-spacing:-.8px;line-height:1.15;margin:6px 0 6px}
+.lead{font-size:clamp(14px,1.7vw,17px);color:var(--mut);max-width:780px;margin-bottom:18px}
+.lead b,.txt b{color:var(--txt)}
+.g{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;backdrop-filter:blur(8px)}
+.c small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c .v{font-size:clamp(20px,2.8vw,30px);font-weight:800;letter-spacing:-.8px;margin:4px 0;word-break:break-word}.c .s{font-size:12.5px;color:var(--mut)}
+.up{color:var(--ok)}.dn{color:var(--bad)}.fl{color:var(--mut)}
+.chip{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);margin:0 6px 6px 0}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800}.tag.up{background:rgba(52,211,153,.16)}.tag.dn{background:rgba(251,113,133,.16)}.tag.fl{background:var(--card2)}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}.eq .op{display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--mut)}
+.eq .c{display:flex;flex-direction:column;justify-content:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.seg button,.btn{border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--acc);color:#06142e}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--txt)}.btn:hover{background:var(--card2)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);max-height:56vh}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th{position:sticky;top:0;background:#1a2f66;color:var(--mut);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:11px 12px;text-align:right;cursor:pointer;white-space:nowrap;z-index:1}th:first-child,td:first-child{text-align:left}
+td{padding:9px 12px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child{white-space:normal}
+tr:hover td{background:rgba(255,255,255,.05)}tr.tot td{font-weight:800;background:var(--card2)}tr.l1 td:first-child{padding-left:28px;color:var(--mut)}
+.dv{display:grid;gap:7px}.dr{display:grid;grid-template-columns:minmax(120px,230px) 1fr minmax(110px,150px);gap:10px;align-items:center;font-size:12.5px}
+.dr .lb{font-weight:600;line-height:1.25}.dr .vl{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.tk{height:20px;position:relative;background:var(--card);border-radius:8px}.tk:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
+.tk i{position:absolute;top:3px;bottom:3px;border-radius:5px;transition:width .7s}
+.bars{display:grid;gap:8px}.br{display:grid;grid-template-columns:minmax(120px,250px) 1fr minmax(120px,170px);gap:10px;align-items:center;font-size:12.5px}
+.br .t{height:22px;border-radius:8px;background:var(--card);overflow:hidden}.br .t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .7s}
+.br .vl{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.stk{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:6px 0 10px;font-size:12px;font-weight:800}.stk div{display:flex;align-items:center;justify-content:center;color:#06142e;overflow:hidden;white-space:nowrap;transition:flex-grow .7s}
+.hier{display:grid;gap:6px;margin:6px 0}.hier div{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px}.hier b{min-width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#06142e;font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input{flex:1;min-width:170px;max-width:320px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13px;font-family:inherit;outline:0}
+input:focus{border-color:var(--acc)}
+ul.pts{list-style:none;display:grid;gap:10px}ul.pts li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px}
+ul.pts li>i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;font-size:13px}
+ul.pts.sm li{font-size:13px}.note{font-size:12px;color:var(--mut);margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 clamp(10px,3vw,24px) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(8,16,40,.78);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:85}
+.bar .mid{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);min-width:0}.bar .mid b{color:var(--txt)}.bar #ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.2s}.dots i.on{background:var(--acc2);width:22px;border-radius:99px}
+#ov{position:fixed;inset:0;z-index:95;background:rgba(5,10,28,.94);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;overflow:auto;display:none}#ov.on{display:block}
+#ov .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#ov button{text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;cursor:pointer;min-height:84px}#ov button:hover,#ov button.on{border-color:var(--acc2);background:var(--card2)}#ov button b{display:block;color:var(--acc2);font-size:12px;margin-bottom:4px}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.eq{grid-template-columns:1fr}.eq .op{font-size:22px}.dr,.br{grid-template-columns:1fr auto;gap:4px 10px}.dr .tk,.br .t{grid-column:1/-1;order:3}.dots{display:none}.bar #ttl{max-width:44vw}}
+@media(max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media print{html,body{overflow:visible;height:auto}.deck{position:static}.slide{position:static;opacity:1;visibility:visible;transform:none;page-break-after:always}.bar,#prog{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ringbox{display:grid;place-items:center}.ring{position:relative;width:min(270px,70vw);aspect-ratio:1}.ring svg{width:100%;height:100%}
+.rb0{fill:none;stroke:rgba(255,255,255,.18);stroke-width:16}.rf{fill:none;stroke:#5aa2ff;stroke-width:16;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+#rt{stroke:#ffd45e;stroke-width:4;stroke-linecap:round;transition:transform 1s}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:none;border:0;padding:0;backdrop-filter:none}.ring .c b{font-size:clamp(32px,5vw,46px);letter-spacing:-1.5px;line-height:1}.ring .c span{font-size:11.5px;color:var(--mut);margin-top:4px;max-width:140px}
+.strip{display:flex;align-items:flex-end;gap:3px;height:250px;position:relative}.strip i{flex:1;min-width:0;border-radius:4px 4px 0 0;cursor:pointer;transition:height .6s,background .4s}.strip i:hover{filter:brightness(1.3)}
+.strip u{position:absolute;left:0;right:0;height:0;border-top:3px dashed #ffd45e;pointer-events:none;transition:bottom .6s}
+.au3{display:flex;gap:16px;align-items:center;margin:14px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.av{width:80px;height:100px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);position:relative;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0}
+.an{font-size:17px;font-weight:800}#tM{grid-template-columns:repeat(6,1fr)}
+@media(max-width:820px){#tM{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.au3{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="deck" id="deck">
+
+<section class="slide" data-title="Sampul"><div class="in">
+ <span class="kick">Presentasi · Laporan Realisasi Fisik dan Keuangan</span>
+ <h1>Realisasi APBD<br>Kabupaten Tulungagung 2026</h1>
+ <p class="lead">Perkembangan realisasi keuangan dan fisik seluruh OPD dari <b>Juni sampai November 2026</b>: seberapa jauh anggaran terserap, OPD mana yang sudah sesuai target, dan OPD mana yang perlu dikejar.</p>
+ <div><span class="chip">🏛️ 53 OPD</span><span class="chip">📅 6 bulan data</span><span class="chip">📍 Data s.d. November 2026</span></div>
+ <p class="note">Tekan → atau geser untuk lanjut · G untuk daftar slide · F layar penuh</p>
+</div></section>
+
+<section class="slide" data-title="Gambaran besar"><div class="in">
+ <span class="kick">Posisi terkini</span><h2>Berapa anggaran yang sudah terserap?</h2>
+ <div class="pseg"></div>
+ <div class="g g2" style="align-items:center;margin-top:6px">
+  <div class="ringbox"><div class="ring"><svg viewBox="0 0 200 200"><circle class="rb0" cx="100" cy="100" r="80"/><circle class="rf" id="rf" cx="100" cy="100" r="80" transform="rotate(-90 100 100)"/><line id="rt" x1="100" y1="12" x2="100" y2="32" style="transform-origin:100px 100px"/></svg><div class="c"><b id="rn">0%</b><span id="rl">anggaran terpakai</span></div></div></div>
+  <div><p class="lead" id="gLead"></p><div class="g g3" id="gC" style="grid-template-columns:1fr"></div></div>
+ </div>
+</div></section>
+
+<section class="slide" data-title="Tren serapan"><div class="in">
+ <span class="kick">Juni → November</span><h2>Serapan naik tiap bulan, tetapi masih di bawah target</h2>
+ <p class="lead" id="tLead"></p>
+ <div class="c"><div id="tSvg"></div><div class="note" id="tCap" style="text-align:center;margin-top:4px">Arahkan kursor atau sentuh titik untuk melihat angka.</div></div>
+ <div class="g g3" id="tM" style="margin-top:12px"></div>
+</div></section>
+
+<section class="slide" data-title="Rupiah per bulan"><div class="in">
+ <span class="kick">Dalam rupiah</span><h2>Uang yang sudah dibelanjakan tiap bulan</h2>
+ <p class="lead" id="rLead"></p>
+ <div class="bars" id="rB"></div>
+ <p class="note">Angka realisasi bersifat kumulatif (s.d. bulan tersebut). Tambahan = selisih dengan bulan sebelumnya.</p>
+</div></section>
+
+<section class="slide" data-title="Status OPD"><div class="in">
+ <span class="kick">Dibanding target bulanan</span><h2>Berapa OPD yang sudah sesuai target?</h2>
+ <p class="lead" id="sLead"></p>
+ <div class="bars" id="sB"></div>
+ <div class="stl" style="margin-top:12px"><span style="--c:#34d399">Sesuai target (selisih ≤ 10 poin)</span><span style="--c:#fbbf24">Agak lambat (10–30 poin)</span><span style="--c:#fb7185">Tertinggal (&gt; 30 poin)</span></div>
+</div></section>
+
+<section class="slide" data-title="Per kategori"><div class="in">
+ <span class="kick">Kelompok OPD</span><h2>Serapan menurut kategori OPD</h2>
+ <div class="pseg"></div>
+ <p class="lead" id="kLead"></p>
+ <div class="bars" id="kB"></div>
+</div></section>
+
+<section class="slide" data-title="Terbaik dan terendah"><div class="in">
+ <span class="kick">OPD dengan pagu di atas Rp1 miliar</span><h2>Siapa yang terdepan, siapa yang perlu dikejar?</h2>
+ <div class="pseg"></div>
+ <div class="g g2"><div class="c"><small>🏆 Terserap paling tinggi</small><div class="bars" id="tpB" style="margin-top:10px"></div></div><div class="c"><small>⚠️ Paling tertinggal</small><div class="bars" id="btB" style="margin-top:10px"></div></div></div>
+</div></section>
+
+<section class="slide" data-title="Peta seluruh OPD"><div class="in">
+ <span class="kick">53 OPD sekaligus</span><h2>Peta serapan seluruh OPD</h2>
+ <div class="pseg"></div>
+ <p class="lead" id="mLead"></p>
+ <div class="c"><div class="strip" id="strip"></div><div class="note" id="mCap" style="margin-top:6px;text-align:center">Arahkan kursor atau sentuh batang untuk melihat nama OPD.</div></div>
+ <div class="stl" style="margin-top:10px"><span style="--c:#34d399">Sesuai target</span><span style="--c:#fbbf24">Agak lambat</span><span style="--c:#fb7185">Tertinggal</span><span style="--c:#ffd45e">Garis = target bulan</span></div>
+</div></section>
+
+<section class="slide" data-title="Pangsa anggaran"><div class="in">
+ <span class="kick">Besar kecilnya pagu</span><h2>OPD dengan pagu terbesar</h2>
+ <div class="pseg"></div>
+ <p class="lead" id="pLead"></p>
+ <div class="bars" id="pB"></div>
+</div></section>
+
+<section class="slide" data-title="Perubahan pagu"><div class="in">
+ <span class="kick">Juni → November</span><h2>Pagu anggaran ikut berubah</h2>
+ <p class="lead" id="cLead"></p>
+ <div class="g g2"><div class="c"><small>Total pagu per bulan</small><div class="bars" id="cB" style="margin-top:10px"></div></div><div class="c"><small>OPD dengan perubahan pagu terbesar (Jun→Nov)</small><div class="dv" id="cD" style="margin-top:10px"></div></div></div>
+</div></section>
+
+<section class="slide" data-title="Data seluruh OPD"><div class="in">
+ <span class="kick">Rincian</span><h2>Data lengkap seluruh OPD</h2>
+ <div class="pseg"></div>
+ <div class="tools"><input id="q" placeholder="Cari nama OPD…"><span id="ch"></span><span class="note" id="cn" style="margin:0"></span></div>
+ <div class="tw"><table><thead><tr id="oh"></tr></thead><tbody id="ob"></tbody></table></div>
+</div></section>
+
+<section class="slide" data-title="Poin kunci"><div class="in">
+ <span class="kick">Rangkuman</span><h2>Poin kunci untuk audiens</h2>
+ <ul class="pts" id="kp"></ul>
+</div></section>
+
+<section class="slide" data-title="Catatan dan penyusun"><div class="in">
+ <span class="kick">Catatan dan penyusun</span><h2>Catatan data</h2>
+ <ul class="pts sm" id="mt"></ul>
+ <div class="au3">
+  <div class="av"><img src="foto-nanang.jpg" alt="Foto Nanang Agus Subekti" onerror="this.style.display='none'; this.parentElement.innerText='NAS';"></div>
+  <div><small class="kick">Laporan Kinerja · Penyusun Dashboard</small><div class="an">NANANG AGUS SUBEKTI</div><div class="note" style="margin:0">NIP. 198508282009011003</div><div style="color:var(--acc2);font-weight:700;font-size:14px">Penelaah Teknis Kebijakan</div><div class="note" style="margin:2px 0 0"><b style="color:var(--txt)">Bagian Administrasi Pembangunan</b>, Sekretariat Daerah Kabupaten Tulungagung</div></div>
+ </div>
+ <p class="note">Penyajian data dimaksudkan untuk memberikan gambaran capaian realisasi fisik dan keuangan seluruh OPD di lingkungan Pemerintah Kabupaten Tulungagung, sekaligus sebagai bahan evaluasi dan pengambilan keputusan dalam rangka percepatan penyerapan anggaran serta peningkatan kinerja pelaksanaan program dan kegiatan APBD.</p>
+</div></section>
+
+</div>
+
+<div id="ov"><div class="grid" id="ovg"></div></div>
+<div class="bar"><button class="btn" id="pv">←</button><div class="mid"><span id="ttl"></span><span><b id="ct">1</b>/<span id="tt"></span></span><div class="dots" id="dots"></div></div><div style="display:flex;gap:6px"><button class="btn" id="go" title="Daftar slide (G)">☰</button><button class="btn" id="fs" title="Layar penuh (F)">⛶</button><button class="btn" id="nx">→</button></div></div>
+
+<script>
+const RAW={"jun":[["Sekretariat Daerah",94642049790,24472348832,26.44],["Sekretariat DPRD",89832585875,32444346041,30.73],["Dinas Pekerjaan Umum dan Penataan Ruang",410853267084,23187958688,5.14],["Dinas Perumahan dan Kawasan Permukiman",28208697847,2761398445,14.25],["Dinas Kesehatan",852002536708,165718706727,28.11],["Dinas Pendidikan",890556855194,358830056246,42.04],["Dinas Kependudukan dan Pencatatan Sipil",10644688857,3652808547,37.24],["Dinas Perindustrian dan Perdagangan",26996126215,6855731990,15.89],["Dinas Kebudayaan dan Pariwisata",15257572701,3597483822,14.42],["Dinas Perhubungan",48523878433,18942331749,39.05],["Dinas Komunikasi dan Informatika",13854352447,2967673764,30.95],["Dinas Tenaga Kerja dan Transmigrasi",10535864337,2117370008,28.63],["Dinas Perikanan",8472072663,2155756960,25.58],["Dinas Pertanian",38674895964,2319217850,31.11],["Dinas Peternakan dan Kesehatan Hewan",14604115359,3285878713,36.48],["Dinas Koperasi dan Usaha Mikro",9028638164,2697956275,39.81],["Dinas Sosial",11656899683,1881849412,17.83],["Dinas Ketahanan Pangan",7984928852,2230705068,29.91],["Dinas Pemberdayaan Masyarakat dan Desa",11742575237,4171737729,42.48],["Dinas Lingkungan Hidup",32941444676,9043441408,32.5],["Dinas Perpustakaan dan Kearsipan",6069095470,1868470329,69.23],["Dinas Penanaman Modal dan PTSP",5735180142,1488685069,25.96],["Satuan Polisi Pamong Praja",14648516365,5150660613,36.25],["Badan Perencanaan Pembangunan Daerah",16473671361,5729581327,23.06],["Inspektorat Daerah",17411576756,4403922964,16.5],["Badan Kepegawaian dan Pengembangan SDM",12361341618,3094578331,40.16],["Badan Pengelolaan Keuangan dan Aset Daerah",439208718995,153976798283,35.06],["Badan Pendapatan Daerah",34588998608,10514791530,37.3],["Kecamatan Tulungagung",27395551434,6327879053,16.3],["Kecamatan Kedungwaru",3814788515,1142306856,37.03],["Kecamatan Boyolangu",3306416462,906616284,29.27],["Kecamatan Ngantru",3390579993,1066479013,31.64],["Kecamatan Sumbergempol",3574883749,1070598766,30.84],["Kecamatan Ngunut",3822401957,2088321840,22.17],["Kecamatan Rejotangan",3473855771,1167116154,35.59],["Kecamatan Pucanglaban",3145254067,1062231160,21.86],["Kecamatan Kalidawir",3668666435,1161107246,42.43],["Kecamatan Tanggunggunung",3918443570,1169291018,10.02],["Kecamatan Besuki",3577364151,951826733,54.83],["Kecamatan Campurdarat",3110352957,1090665159,37.06],["Kecamatan Pakel",3888343983,1256430046,34.07],["Kecamatan Bandung",4051289837,1240352133,33.37],["Kecamatan Gondang",4340353456,1459192147,22.17],["Kecamatan Kauman",4063324279,1153970592,29.08],["Kecamatan Pagerwojo",3625776739,1155871393,32.02],["Kecamatan Karangrejo",3678577493,1330941990,37.18],["Kecamatan Sendang",3036209560,1017403789,24.05],["Badan Kesatuan Bangsa dan Politik",16603738360,1998319223,20.34],["Badan Penanggulangan Bencana Daerah",7296463743,2368890894,20.8],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17303378777,2347164313,20.58],["Dinas Pemadam Kebakaran dan Penyelamatan",7928889905,2537224662,40.42],["Dinas Pemuda dan Olahraga",17256150389,3630238344,12.02],["Badan Riset dan Inovasi Daerah",3830791513,1080667398,33.67]],"jul":[["Dinas Pendidikan",894637537943,322443169033,51.79],["Dinas Kesehatan",859324853661,265692577899,33.81],["Dinas Pekerjaan Umum dan Penataan Ruang",349722633104,64673005868,21.04],["Dinas Perumahan dan Kawasan Permukiman",28807697847,5227727104,39],["Dinas Lingkungan Hidup",36417210016,15126764370,47.17],["Dinas Pemadam Kebakaran dan Penyelamatan",8038639905,4076861027,56.24],["Badan Penanggulangan Bencana Daerah",7296463743,3640628318,50.73],["Satuan Polisi Pamong Praja",14648516365,7990763553,55.62],["Dinas Sosial",12013899683,4196773682,38.17],["Dinas Tenaga Kerja dan Transmigrasi",10536359337,3747149625,52.97],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17303378777,6727840458,50.26],["Dinas Ketahanan Pangan",7984928852,3587628104,46.93],["Dinas Kependudukan dan Pencatatan Sipil",10968657857,5211063538,57.73],["Dinas Pemberdayaan Masyarakat dan Desa",14353632137,6454498644,54.33],["Dinas Perhubungan",48523878433,27694638252,57.39],["Dinas Komunikasi dan Informatika",13854352447,4964811573,37.79],["Dinas Koperasi dan Usaha Mikro",9028638164,4503874288,52.37],["Dinas Penanaman Modal dan PTSP",5809656142,2549921647,43.89],["Dinas Pemuda dan Olahraga",17487378117,6607574078,38.82],["Dinas Kebudayaan dan Pariwisata",15257572701,6268701594,44.8],["Dinas Perpustakaan dan Kearsipan",6075305470,3066151328,53.66],["Dinas Perikanan",8472072663,3520235854,41.63],["Dinas Pertanian",39299895964,4348407077,32.99],["Dinas Peternakan dan Kesehatan Hewan",14649115359,5651828206,51.98],["Dinas Perindustrian dan Perdagangan",26996126215,11543622771,51.13],["Sekretariat Daerah",96583049790,39170655907,41.3],["Sekretariat DPRD",90612554275,47211249673,52.94],["Badan Perencanaan Pembangunan Daerah",16773671361,8924180528,54.08],["Badan Pengelolaan Keuangan dan Aset Daerah",489761450647,193988766370,39.61],["Badan Pendapatan Daerah",34588998608,16966227299,54.69],["Badan Kepegawaian dan Pengembangan SDM",12461341618,5707277743,54.45],["Badan Riset dan Inovasi Daerah",3905791513,1801376013,49.37],["Inspektorat Daerah",17411576756,6931707126,39.84],["Kecamatan Bandung",4051289837,1927235250,48.54],["Kecamatan Besuki",3577364151,1510019042,57.52],["Kecamatan Boyolangu",3306416462,1459022856,47.96],["Kecamatan Campurdarat",3110352957,1709234919,57.48],["Kecamatan Gondang",4344603456,2304713192,53.14],["Kecamatan Kalidawir",3673666435,1806098872,65.38],["Kecamatan Karangrejo",3678577493,2032053000,56.23],["Kecamatan Kauman",4063324279,1794762767,44.85],["Kecamatan Kedungwaru",3821778515,1768591384,57.72],["Kecamatan Ngantru",3394959993,1601013120,47.82],["Kecamatan Ngunut",3822401957,1911761941,57.42],["Kecamatan Pagerwojo",3625776739,1862206631,51.44],["Kecamatan Pakel",3888343983,1937114721,55.31],["Kecamatan Pucanglaban",3147304067,1674258478,54.66],["Kecamatan Rejotangan",3473855771,1801244377,53.84],["Kecamatan Sendang",3036209560,1605322086,60.57],["Kecamatan Sumbergempol",3574883749,1734781235,49.56],["Kecamatan Tanggunggunung",3918443570,1441120600,39.7],["Kecamatan Tulungagung",27563235858,11748153212,46.78],["Badan Kesatuan Bangsa dan Politik",16603738360,8463554897,59.64]],"aug":[["Dinas Pendidikan",899574391943,323336322370,51.64],["Dinas Kesehatan",859324853661,644956843121,76.59],["Dinas Pekerjaan Umum dan Penataan Ruang",349722633104,83948080295,24.07],["Dinas Perumahan dan Kawasan Permukiman",28807697847,5782814150,59.81],["Dinas Lingkungan Hidup",36417210016,17666514389,54.33],["Dinas Pemadam Kebakaran dan Penyelamatan",8038639905,4487941585,63.77],["Badan Penanggulangan Bencana Daerah",7296463743,4062224663,59.2],["Satuan Polisi Pamong Praja",14648516365,8997742089,61.87],["Dinas Sosial",12013899683,4703989238,40.68],["Dinas Tenaga Kerja dan Transmigrasi",10536359337,4122629406,56.53],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17303378777,8904155584,64.13],["Dinas Ketahanan Pangan",7984928852,4189010001,54.46],["Dinas Kependudukan dan Pencatatan Sipil",10968657857,6221518637,65.18],["Dinas Pemberdayaan Masyarakat dan Desa",14353632137,7228307225,63.04],["Dinas Perhubungan",48523878433,31440098440,66.37],["Dinas Komunikasi dan Informatika",13926438407,5421683472,40.74],["Dinas Koperasi dan Usaha Mikro",9028638164,5173121054,66.23],["Dinas Penanaman Modal dan PTSP",5809656142,2836425393,48.83],["Dinas Pemuda dan Olahraga",17487378117,7153306713,41.21],["Dinas Kebudayaan dan Pariwisata",15257572701,7293986972,48.21],["Dinas Perpustakaan dan Kearsipan",6075305470,3442555848,60.75],["Dinas Perikanan",8472072663,4369165619,52.14],["Dinas Pertanian",39299895964,5216540765,40.64],["Dinas Peternakan dan Kesehatan Hewan",14649115359,6720220796,60.77],["Dinas Perindustrian dan Perdagangan",26996126215,13327497884,52.27],["Sekretariat Daerah",96583049790,45216953367,48.98],["Sekretariat DPRD",90612554275,54598193919,61.68],["Badan Perencanaan Pembangunan Daerah",16773671361,10442759064,62.86],["Badan Pengelolaan Keuangan dan Aset Daerah",489761450647,205071965616,41.87],["Badan Pendapatan Daerah",34588998608,17945351542,62.38],["Badan Kepegawaian dan Pengembangan SDM",12461341618,6385777540,55.3],["Badan Riset dan Inovasi Daerah",3905791513,2123007720,61.32],["Inspektorat Daerah",17411576756,7964694091,45.77],["Kecamatan Bandung",4051289837,2188395776,54.91],["Kecamatan Besuki",3577364151,1758992622,49.21],["Kecamatan Boyolangu",3306416462,1675806756,54.11],["Kecamatan Campurdarat",3110352957,1963065597,65.06],["Kecamatan Gondang",4344603456,2572525478,67.57],["Kecamatan Kalidawir",3673666435,2067644649,67.63],["Kecamatan Karangrejo",3678577493,2337101114,64.53],["Kecamatan Kauman",4063324279,2053325646,51.22],["Kecamatan Kedungwaru",3821778515,2044440101,62.08],["Kecamatan Ngantru",3394959993,1833158317,54.65],["Kecamatan Ngunut",3822401957,2151280965,57.42],["Kecamatan Pagerwojo",3625776739,2117854878,58.55],["Kecamatan Pakel",3889489983,2195475729,60.31],["Kecamatan Pucanglaban",3147304067,1904047051,62.13],["Kecamatan Rejotangan",3473855771,2068674484,62.48],["Kecamatan Sendang",3036209560,1846755156,66.41],["Kecamatan Sumbergempol",3574883749,1990208689,56.94],["Kecamatan Tanggunggunung",3918443570,1706627811,59.71],["Kecamatan Tulungagung",27558235858,13532252859,51.5],["Badan Kesatuan Bangsa dan Politik",16603738360,9745184747,63.9]],"sep":[["Dinas Pendidikan",900554703368,376194941756,49.6],["Dinas Kesehatan",859324853661,666668775841,71.02],["Dinas Pekerjaan Umum dan Penataan Ruang",349722633104,110026764184,40],["Dinas Perumahan dan Kawasan Permukiman",28807697847,7925013219,62.09],["Dinas Lingkungan Hidup",36417210016,20153988929,60],["Badan Penanggulangan Bencana Daerah",7296463743,4574927304,65],["Satuan Polisi Pamong Praja",14648516365,10105740554,70],["Dinas Pemadam Kebakaran dan Penyelamatan",8038639905,4941705055,70.91],["Dinas Sosial",12013899683,5105055123,43.57],["Dinas Tenaga Kerja dan Transmigrasi",10536359337,4589683123,65],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17303378777,9945228504,57.48],["Dinas Ketahanan Pangan",7984928852,4668693692,60.44],["Dinas Kependudukan dan Pencatatan Sipil",10968657857,6885217669,73.53],["Dinas Pemberdayaan Masyarakat dan Desa",14353632137,8420594261,63.04],["Dinas Perhubungan",48523878433,35530986790,77.56],["Dinas Komunikasi dan Informatika",13926438407,5911111157,45],["Dinas Koperasi dan Usaha Mikro",9028638164,5782397295,72.89],["Dinas Penanaman Modal dan PTSP",5809656142,3299415566,57],["Dinas Pemuda dan Olahraga",17487378117,9348325371,53.46],["Dinas Kebudayaan dan Pariwisata",15257572701,8146790387,53.4],["Dinas Perpustakaan dan Kearsipan",6075305470,3866829511,63.65],["Dinas Perikanan",8472072663,5496875073,64.88],["Dinas Pertanian",39299895964,6673086008,16.54],["Dinas Peternakan dan Kesehatan Hewan",14649115359,7981383124,68.21],["Dinas Perindustrian dan Perdagangan",26996126215,15215383074,56.36],["Sekretariat Daerah",96583049790,54574616162,58.23],["Sekretariat DPRD",90612554275,62329471362,68.79],["Badan Perencanaan Pembangunan Daerah",16773671361,11352915043,67.68],["Badan Pengelolaan Keuangan dan Aset Daerah",489761450647,224404542149,45.82],["Badan Pendapatan Daerah",34588998608,18530806423,70.03],["Badan Kepegawaian dan Pengembangan SDM",12461341618,7454275193,63.2],["Badan Riset dan Inovasi Daerah",3905791513,2416795868,77],["Inspektorat Daerah",17411576756,9183365236,52.74],["Kecamatan Bandung",4051289837,2403782038,59.33],["Kecamatan Besuki",3577364151,1957442304,70.83],["Kecamatan Boyolangu",3306416462,1846771749,67.94],["Kecamatan Campurdarat",3110352957,2142222949,70.87],["Kecamatan Gondang",4344603456,2864392793,69.95],["Kecamatan Kalidawir",3673666435,2285499768,65],["Kecamatan Karangrejo",3678577493,2567749493,70.8],["Kecamatan Kauman",4063324279,2294377999,57.15],["Kecamatan Kedungwaru",3821778515,2245700102,65.36],["Kecamatan Ngantru",3394959993,2021661321,60.05],["Kecamatan Ngunut",3822401957,2381541658,64.3],["Kecamatan Pagerwojo",3625776739,2343013136,64.62],["Kecamatan Pakel",3889489983,2410617896,65],["Kecamatan Pucanglaban",3147304067,2087661531,68.33],["Kecamatan Rejotangan",3473855771,2286264792,68.81],["Kecamatan Sendang",3036209560,2057712398,67.77],["Kecamatan Sumbergempol",3574883749,2209402132,67.34],["Kecamatan Tanggunggunung",3918443570,2306006168,62],["Kecamatan Tulungagung",27563235858,15481918349,60],["Badan Kesatuan Bangsa dan Politik",16603738360,11836078577,73.25]],"okt":[["Dinas Pendidikan",886830328305,409128173386,81.39],["Dinas Kesehatan",859324853661,686545050258,84.77],["Dinas Pekerjaan Umum dan Penataan Ruang",365329429130,145435513461.98,45],["Dinas Perumahan dan Kawasan Permukiman",33025695388,10240934004,65.53],["Dinas Lingkungan Hidup",41987541638,22816890700,75],["Badan Penanggulangan Bencana Daerah",9416233766,5099237424,54.15],["Satuan Polisi Pamong Praja",15405926708,11099102176,36.25],["Dinas Pemadam Kebakaran dan Penyelamatan",12378547937,5434680631,47.35],["Dinas Sosial",14477915502,6542164169,46.91],["Dinas Tenaga Kerja dan Transmigrasi",13104073481,5458611874,41.66],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17944187547,12010383519,66.93],["Dinas Ketahanan Pangan",8055978066,5573670203,71.05],["Dinas Kependudukan dan Pencatatan Sipil",10755894062,7790941518,72.43],["Dinas Pemberdayaan Masyarakat dan Desa",15555676202,9539069461,64.6],["Dinas Perhubungan",66945097548,39245578808,68.97],["Dinas Komunikasi dan Informatika",14010461064,7348448023,52.45],["Dinas Koperasi dan Usaha Mikro",9048514823,6333484225,80.59],["Dinas Penanaman Modal dan PTSP",5696972114,3688660552,66.5],["Dinas Pemuda dan Olahraga",19959296182,9723091004,48.71],["Dinas Kebudayaan dan Pariwisata",18438481089,9584110142,50.72],["Dinas Perpustakaan dan Kearsipan",6542135576,4302285269,65.76],["Dinas Perikanan",8905270079,5994158504,74.04],["Dinas Pertanian",21064643063,7819052206,38.61],["Dinas Peternakan dan Kesehatan Hewan",15152232410,9752867099,64.37],["Dinas Perindustrian dan Perdagangan",30197094503,19452430539,76.16],["Sekretariat Daerah",101988535556,61982804111,63.3],["Sekretariat DPRD",97366440283,69777818406,75.8],["Badan Perencanaan Pembangunan Daerah",18788148170,13050613772,69.46],["Badan Pengelolaan Keuangan dan Aset Daerah",499185582742,245959367710,49.27],["Badan Pendapatan Daerah",36030878108,23531000453,74.9],["Badan Kepegawaian dan Pengembangan SDM",13008227059,8586595011,69.16],["Badan Riset dan Inovasi Daerah",4369389542,2702650128,61.88],["Inspektorat Daerah",16468339660,10185025127,60.2],["Kecamatan Bandung",3796947270,2610448875,72.89],["Kecamatan Besuki",2978159771,2142132185,78.32],["Kecamatan Boyolangu",3026008266,2049607192,76.08],["Kecamatan Campurdarat",3183258966,2339913375,76.51],["Kecamatan Gondang",4250254684,3120326067,75.45],["Kecamatan Kalidawir",3409394855,2483095412,83.08],["Kecamatan Karangrejo",3806703886,2802533527,73.62],["Kecamatan Kauman",3706487186,2543044818,77.44],["Kecamatan Kedungwaru",3663811819,2451499947,66.31],["Kecamatan Ngantru",3092406237,2233425551,72.43],["Kecamatan Ngunut",3822401957,2621384855,62.3],["Kecamatan Pagerwojo",3681819470,2548970383,69.33],["Kecamatan Pakel",3571682584,2657015586,80.05],["Kecamatan Pucanglaban",3594325429,2297404059,65.92],["Kecamatan Rejotangan",3561646668,2516909795,74.67],["Kecamatan Sendang",3038054060,2112480790,69.53],["Kecamatan Sumbergempol",3361423316,2422113034,74.45],["Kecamatan Tanggunggunung",3616444644,2742160258,75.82],["Kecamatan Tulungagung",31040329968,18086045882,58.27],["Badan Kesatuan Bangsa dan Politik",16592114400,12584848466,75.85]],"nov":[["Dinas Pendidikan",885014121207,448377841238,81.39],["Dinas Kesehatan",910396094042,803282680216,90.38],["Dinas Pekerjaan Umum dan Penataan Ruang",354145736130,185722991622.98,60.0],["Dinas Perumahan dan Kawasan Permukiman",31284595388,17786129483,75.83],["Dinas Lingkungan Hidup",38992483298,26870137928,80.0],["Badan Penanggulangan Bencana Daerah",9416233766,6143388102,70.35],["Satuan Polisi Pamong Praja",15405926708,12381559269,82.48],["Dinas Pemadam Kebakaran dan Penyelamatan",12378547937,6152979124,57.64],["Dinas Sosial",14477915502,10704430197,73.94],["Dinas Tenaga Kerja dan Transmigrasi",13104073481,8755043815,82.11],["Dinas KB, Pemberdayaan Perempuan dan Perlindungan Anak",17944187547,13317682811,77.0],["Dinas Ketahanan Pangan",8076478066,6321466510,88.27],["Dinas Kependudukan dan Pencatatan Sipil",10755894062,8546432714,88.0],["Dinas Pemberdayaan Masyarakat dan Desa",15505076202,11346517858,75.0],["Dinas Perhubungan",66947597548,44242816541,76.61],["Dinas Komunikasi dan Informatika",14017661064.5,8170496013,58.29],["Dinas Koperasi dan Usaha Mikro",9050674823,7108653586,85.28],["Dinas Penanaman Modal dan PTSP",5696972114,3688660552,66.5],["Dinas Pemuda dan Olahraga",19959296182,14702600313,73.66],["Dinas Kebudayaan dan Pariwisata",18438481089,12913821114,70.04],["Dinas Perpustakaan dan Kearsipan",6542135576,4932213654,75.39],["Dinas Perikanan",8912470079,6521656619,74.04],["Dinas Pertanian",21121843063,11459791932,54.26],["Dinas Peternakan dan Kesehatan Hewan",15159432410,11907931386,84.35],["Dinas Perindustrian dan Perdagangan",30197094503,22888184259,86.81],["Sekretariat Daerah",101988535556,75732750064,63.3],["Sekretariat DPRD",97366440283,78540122559,84.6],["Badan Perencanaan Pembangunan Daerah",18788148170,14830594080,80.6],["Badan Pengelolaan Keuangan dan Aset Daerah",514113287780.11,260280880570,50.63],["Badan Pendapatan Daerah",36030878108,26225191199,83.36],["Badan Kepegawaian dan Pengembangan SDM",13008227059,10350778120,86.76],["Badan Riset dan Inovasi Daerah",4413159542,3075880606,85.38],["Inspektorat Daerah",16468339660,11449850922,69.53],["Kecamatan Bandung",3798647270,2901357517,78.56],["Kecamatan Besuki",2978159771,2386800167,85.0],["Kecamatan Boyolangu",3056248266,2437907718,86.08],["Kecamatan Campurdarat",3183258966,2643367780,86.51],["Kecamatan Gondang",4265754684,3425050728,86.3],["Kecamatan Kalidawir",3409394855,2742268957,85.0],["Kecamatan Karangrejo",3806703886,3108771146,82.67],["Kecamatan Kauman",3706487186,2543044818,77.44],["Kecamatan Kedungwaru",3663811819,2811849445,79.39],["Kecamatan Ngantru",3092406237,2519482925,82.0],["Kecamatan Ngunut",3822401957,2621384855,68.58],["Kecamatan Pagerwojo",3681819470,2828923911,76.97],["Kecamatan Pakel",3571682584,2908887175,81.44],["Kecamatan Pucanglaban",3594325429,2587427811,71.99],["Kecamatan Rejotangan",3561646668,2782215498,80.99],["Kecamatan Sendang",3141609997,2528002425,80.47],["Kecamatan Sumbergempol",3361423316,2637039955,79.55],["Kecamatan Tanggunggunung",3616444644,2855400166,90.0],["Kecamatan Tulungagung",31040329968,21618144273,72.0],["Badan Kesatuan Bangsa dan Politik",16891750400,13771171360,92.18]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PER=["jun","jul","aug","sep","okt","nov"],PL={jun:"Juni",jul:"Juli",aug:"Agustus",sep:"September",okt:"Oktober",nov:"November"},TG={jun:50,jul:58.33,aug:66.67,sep:75,okt:83.33,nov:91.67};
+const nf=new Intl.NumberFormat("id-ID"),fm=n=>"Rp"+nf.format(Math.round(n)),ab=Math.abs;
+const cm=n=>{const a=ab(n);return "Rp"+(a>=1e12?(n/1e12).toFixed(2).replace(".",",")+" T":a>=1e9?(n/1e9).toFixed(2).replace(".",",")+" M":(n/1e6).toFixed(1).replace(".",",")+" Jt")};
+const sg=n=>(n>0?"+":n<0?"−":"")+fm(ab(n)),sc=n=>(n>0?"+":n<0?"−":"")+cm(ab(n));
+const p1=v=>v.toFixed(1).replace(".",",")+"%",p2=v=>v.toFixed(2).replace(".",",")+"%",pp=v=>(v>=0?"+":"−")+ab(v).toFixed(1).replace(".",",")+" poin";
+const cl=n=>n>0?"up":n<0?"dn":"fl";
+const kat=n=>/^Sekretariat/.test(n)?"Sekretariat":/^Kecamatan/.test(n)?"Kecamatan":/^(Badan|Inspektorat)/.test(n)?"Badan":"Dinas";
+const st=(v,t)=>v>=t-10?"ok":v>=t-30?"warn":"bad",COL={ok:"#34d399",warn:"#fbbf24",bad:"#fb7185"},LB={ok:"Sesuai target",warn:"Agak lambat",bad:"Tertinggal"};
+const IDX={};PER.forEach(m=>RAW[m].forEach(([n,p,r,f])=>{(IDX[n]??={n,k:kat(n)})[m]={p,r,f,keu:r/p*100,sisa:Math.max(0,p-r)}}));
+const ALL=Object.values(IDX),BIG=ALL.filter(o=>o.nov.p>1e9);
+const TOT={};PER.forEach(m=>{const P=ALL.reduce((s,o)=>s+o[m].p,0),R=ALL.reduce((s,o)=>s+o[m].r,0),c={ok:0,warn:0,bad:0};ALL.forEach(o=>c[st(o[m].keu,TG[m])]++);const fi=ALL.map(o=>o[m].f).filter(v=>v!=null);TOT[m]={P,R,K:R/P*100,c,F:fi.reduce((a,b)=>a+b,0)/fi.length,nf:fi.length}});
+let cp="nov",filt="all",q="",sk="keu",dir=-1;
+
+/* selektor periode bersama */
+$$(".pseg").forEach(e=>{e.className="seg pseg";e.innerHTML=PER.map(m=>`<button data-m="${m}">${PL[m]}</button>`).join("")});
+document.addEventListener("click",e=>{const b=e.target.closest(".pseg button");if(b)setP(b.dataset.m)});
+
+/* 2. gambaran besar */
+let lastK=0;
+function s2(){const o=TOT[cp],t=TG[cp],gap=o.K-t,C=2*Math.PI*80;
+ $("#rf").style.strokeDasharray=C;$("#rf").style.strokeDashoffset=C*(1-o.K/100);$("#rt").style.transform=`rotate(${t*3.6}deg)`;
+ const t0=performance.now(),from=lastK,to=o.K;(function f(x){const k=Math.min(1,(x-t0)/800),e=1-Math.pow(1-k,3);$("#rn").textContent=p1(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0);lastK=to;
+ $("#rl").textContent="anggaran terpakai s.d. "+PL[cp];
+ $("#gLead").innerHTML=`Dari pagu <b>${cm(o.P)}</b>, sebanyak <b>${cm(o.R)}</b> sudah terealisasi. Target ${PL[cp]} sekitar <b>${p2(t)}</b> (garis kuning pada lingkaran), sehingga capaian <b>${ab(gap).toFixed(1).replace(".",",")} poin ${gap<0?"di bawah":"di atas"}</b> target.`;
+ $("#gC").innerHTML=[["Total pagu",fm(o.P),"Anggaran setahun","#5aa2ff"],["Sudah terealisasi",fm(o.R),p1(o.K)+" dari pagu","#34d399"],["Belum terserap",fm(o.P-o.R),p1(100-o.K)+" dari pagu","#fbbf24"],["Rata-rata capaian fisik",p1(o.F),"dari "+o.nf+" OPD terdata (rata-rata sederhana)","#a78bfa"]].map(([a,b,c,l])=>`<div class="c" style="border-left:4px solid ${l}"><small>${a}</small><div class="v" style="font-size:clamp(17px,2.2vw,24px)">${b}</div><div class="s">${c}</div></div>`).join("")}
+
+/* 3. tren */
+function s3(){const W=640,H=300,L=40,R=18,T=26,B=38,xs=i=>L+i*(W-L-R)/5,ys=v=>T+(100-v)*(H-T-B)/100;
+ const line=(f)=>PER.map((m,i)=>(i?"L":"M")+xs(i).toFixed(1)+" "+ys(f(m)).toFixed(1)).join(" ");
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+ [0,25,50,75,100].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="rgba(255,255,255,.14)"/><text x="${L-6}" y="${ys(v)+4}" fill="#a9b8d8" font-size="11" text-anchor="end">${v}%</text>`);
+ s+=`<path d="${line(m=>TG[m])}" fill="none" stroke="#ffd45e" stroke-width="2.5" stroke-dasharray="7 5"/><path d="${line(m=>TOT[m].K)} L${xs(5)} ${ys(0)} L${xs(0)} ${ys(0)} Z" fill="rgba(90,162,255,.16)"/><path d="${line(m=>TOT[m].K)}" fill="none" stroke="#5aa2ff" stroke-width="3.5" stroke-linejoin="round"/>`;
+ PER.forEach((m,i)=>{const on=m===cp;s+=`<circle data-m="${m}" cx="${xs(i)}" cy="${ys(TOT[m].K)}" r="${on?9:6}" fill="#fff" stroke="#5aa2ff" stroke-width="3" style="cursor:pointer"/><text x="${xs(i)}" y="${ys(TOT[m].K)-14}" fill="#eef3ff" font-size="12" font-weight="700" text-anchor="middle">${p1(TOT[m].K)}</text><text x="${xs(i)}" y="${H-14}" fill="${on?"#22d3ee":"#a9b8d8"}" font-size="12" font-weight="700" text-anchor="middle">${PL[m]}</text><circle cx="${xs(i)}" cy="${ys(TG[m])}" r="3.5" fill="#ffd45e"/>`});
+ $("#tSvg").innerHTML=s+`</svg><div class="stl" style="justify-content:center"><span style="--c:#5aa2ff">Realisasi keuangan</span><span style="--c:#ffd45e">Target linier</span></div>`;
+ $("#tM").innerHTML=PER.map(m=>{const g=TOT[m].K-TG[m];return `<div class="c" style="padding:10px;text-align:center;${m===cp?"border-color:var(--acc2)":""}"><small>${PL[m]}</small><div class="v" style="font-size:18px">${p1(TOT[m].K)}</div><div class="s">target ${p1(TG[m])}</div><div class="s ${cl(g)}"><b>${pp(g)}</b></div></div>`}).join("")}
+$("#tSvg").onmouseover=$("#tSvg").onclick=e=>{const c=e.target.closest("circle[data-m]");if(!c)return;const m=c.dataset.m;$("#tCap").innerHTML=`<b>${PL[m]}</b>: realisasi ${p2(TOT[m].K)} dari target ${p2(TG[m])} (${pp(TOT[m].K-TG[m])}) · ${cm(TOT[m].R)} dari ${cm(TOT[m].P)}`;if(e.type==="click")setP(m)};
+const gp=PER.slice(1).map((m,i)=>({m,d:TOT[m].K-TOT[PER[i]].K})).sort((a,b)=>b.d-a.d)[0];
+$("#tLead").innerHTML=`Realisasi naik dari <b>${p1(TOT.jun.K)}</b> (Juni) menjadi <b>${p1(TOT.nov.K)}</b> (November). Lonjakan terbesar terjadi pada <b>${PL[gp.m]}</b> (${pp(gp.d)}). Pada November, capaian masih ${ab(TOT.nov.K-TG.nov).toFixed(1).replace(".",",")} poin ${TOT.nov.K<TG.nov?"di bawah":"di atas"} target ${p2(TG.nov)}.`;
+
+/* 4. rupiah per bulan */
+$("#rB").innerHTML=PER.map((m,i)=>{const d=i?TOT[m].R-TOT[PER[i-1]].R:null;return `<div class="br"><div>${PL[m]}</div><div class="t"><i style="width:${TOT[m].R/TOT.nov.R*100}%"></i></div><div class="vl">${cm(TOT[m].R)}${d!=null?` <span class="up" style="font-weight:700">(+${cm(d).replace("Rp","")})</span>`:""}</div></div>`}).join("");
+const ad=PER.slice(1).map((m,i)=>({m,d:TOT[m].R-TOT[PER[i]].R})).sort((a,b)=>b.d-a.d)[0];
+$("#rLead").innerHTML=`Realisasi bertambah dari <b>${cm(TOT.jun.R)}</b> pada Juni menjadi <b>${cm(TOT.nov.R)}</b> pada November. Tambahan rupiah terbesar dalam satu bulan terjadi pada <b>${PL[ad.m]}</b> (${sc(ad.d)}).`;
+
+/* 5. status */
+$("#sB").innerHTML=PER.map(m=>{const c=TOT[m].c;return `<div class="br" style="grid-template-columns:minmax(80px,120px) 1fr minmax(150px,230px)"><div>${PL[m]}<br><span class="note" style="margin:0">target ${p1(TG[m])}</span></div><div class="t" style="display:flex">${["ok","warn","bad"].map(k=>`<i style="width:${c[k]/53*100}%;background:${COL[k]};border-radius:0"></i>`).join("")}</div><div class="vl" style="font-size:12px"><span style="color:${COL.ok}">${c.ok}</span> · <span style="color:${COL.warn}">${c.warn}</span> · <span style="color:${COL.bad}">${c.bad}</span></div></div>`}).join("");
+$("#sLead").innerHTML=`Pada November, <b>${TOT.nov.c.ok}</b> dari 53 OPD sudah sesuai target, <b>${TOT.nov.c.warn}</b> agak lambat, dan <b>${TOT.nov.c.bad}</b> masih tertinggal. Bandingkan dengan Juni: ${TOT.jun.c.ok} sesuai, ${TOT.jun.c.warn} agak lambat, ${TOT.jun.c.bad} tertinggal. Angka di kanan berurutan: sesuai · agak lambat · tertinggal.`;
+
+/* 6. kategori */
+function s6(){const t=TG[cp],r=["Dinas","Badan","Sekretariat","Kecamatan"].map(k=>{const a=ALL.filter(o=>o.k===k),P=a.reduce((s,o)=>s+o[cp].p,0),R=a.reduce((s,o)=>s+o[cp].r,0);return{k,n:a.length,P,R,v:R/P*100}});
+ $("#kB").innerHTML=r.map(o=>{const s=st(o.v,t);return `<div class="br" style="grid-template-columns:minmax(120px,190px) 1fr minmax(130px,200px)"><div>${o.k} (${o.n} OPD)<br><span class="note" style="margin:0">${LB[s]}</span></div><div class="t" style="position:relative"><i style="width:${o.v}%;background:${COL[s]}"></i><u style="position:absolute;top:0;bottom:0;left:${t}%;width:3px;background:#ffd45e"></u></div><div class="vl" style="color:${COL[s]}">${p1(o.v)}<br><span class="note" style="margin:0;font-weight:500">${cm(o.R)} dari ${cm(o.P)}</span></div></div>`}).join("");
+ const b=[...r].sort((a,c)=>c.v-a.v);$("#kLead").innerHTML=`Pada ${PL[cp]}, kategori tertinggi adalah <b>${b[0].k}</b> (${p1(b[0].v)}) dan terendah <b>${b[3].k}</b> (${p1(b[3].v)}). Garis kuning = target ${p1(t)}.`}
+
+/* 7. terbaik / terendah */
+function s7(){const t=TG[cp],row=o=>{const s=st(o[cp].keu,t);return `<div class="br" style="grid-template-columns:minmax(110px,1fr) 1fr 64px"><div style="font-size:12px">${o.n}</div><div class="t" style="height:14px"><i style="width:${Math.min(100,o[cp].keu)}%;background:${COL[s]}"></i></div><div class="vl" style="color:${COL[s]}">${p1(o[cp].keu)}</div></div>`};
+ $("#tpB").innerHTML=[...BIG].sort((a,b)=>b[cp].keu-a[cp].keu).slice(0,5).map(row).join("");$("#btB").innerHTML=[...BIG].sort((a,b)=>a[cp].keu-b[cp].keu).slice(0,5).map(row).join("")}
+
+/* 8. peta OPD */
+function s8(){const t=TG[cp],a=[...ALL].sort((x,y)=>y[cp].keu-x[cp].keu);
+ $("#strip").innerHTML=a.map((o,i)=>`<i data-n="${o.n}" style="height:${Math.max(2,o[cp].keu)}%;background:${COL[st(o[cp].keu,t)]}"></i>`).join("")+`<u style="bottom:${t}%"></u>`;
+ const c=TOT[cp].c;$("#mLead").innerHTML=`Setiap batang adalah satu OPD, diurutkan dari serapan tertinggi (kiri) ke terendah (kanan). <b>${c.ok}</b> hijau, <b>${c.warn}</b> kuning, <b>${c.bad}</b> merah pada ${PL[cp]}.`}
+$("#strip").onmouseover=$("#strip").onclick=e=>{const i=e.target.closest("i[data-n]");if(!i)return;const o=IDX[i.dataset.n],x=o[cp];$("#mCap").innerHTML=`<b>${o.n}</b> · ${p1(x.keu)} (${LB[st(x.keu,TG[cp])]}) · ${cm(x.r)} dari ${cm(x.p)}`};
+
+/* 9. pangsa */
+function s9(){const tot=ALL.reduce((s,o)=>s+o[cp].p,0),a=[...ALL].sort((x,y)=>y[cp].p-x[cp].p).slice(0,10),mx=a[0][cp].p;
+ $("#pB").innerHTML=a.map(o=>`<div class="br"><div>${o.n}</div><div class="t"><i style="width:${o[cp].p/mx*100}%"></i></div><div class="vl">${cm(o[cp].p)} · ${p2(o[cp].p/tot*100)}</div></div>`).join("");
+ $("#pLead").innerHTML=`Sepuluh OPD terbesar memegang <b>${p1(a.reduce((s,o)=>s+o[cp].p,0)/tot*100)}</b> dari total pagu ${cm(tot)} pada ${PL[cp]}. Persentase di kanan = porsi terhadap total pagu.`}
+
+/* 10. perubahan pagu */
+const RW=ALL.map(o=>({n:o.n,d:o.nov.p-o.jun.p}));
+$("#cB").innerHTML=PER.map((m,i)=>`<div class="br" style="grid-template-columns:minmax(80px,110px) 1fr minmax(120px,160px)"><div>${PL[m]}</div><div class="t"><i style="width:${TOT[m].P/Math.max(...PER.map(x=>TOT[x].P))*100}%"></i></div><div class="vl">${cm(TOT[m].P)}${i?` <span class="${cl(TOT[m].P-TOT[PER[i-1]].P)}" style="font-size:11px">${sc(TOT[m].P-TOT[PER[i-1]].P)}</span>`:""}</div></div>`).join("");
+const RS=[...RW].sort((a,b)=>ab(b.d)-ab(a.d)).slice(0,8),mr=ab(RS[0].d);
+$("#cD").innerHTML=RS.map(o=>`<div class="dr" title="${o.n}"><div class="lb">${o.n}</div><div class="tk"><i style="${o.d>=0?"left:50%;background:var(--ok)":"right:50%;background:var(--bad)"};width:${ab(o.d)/mr*50}%"></i></div><div class="vl ${cl(o.d)}">${sc(o.d)}</div></div>`).join("");
+const dT=TOT.nov.P-TOT.jun.P;
+$("#cLead").innerHTML=`Total pagu berubah dari <b>${cm(TOT.jun.P)}</b> (Juni) menjadi <b>${cm(TOT.nov.P)}</b> (November), selisih <b>${sc(dT)}</b> (${(dT/TOT.jun.P*100).toFixed(2).replace(".",",")}%). Dari 53 OPD, ${RW.filter(o=>o.d>0).length} pagunya naik, ${RW.filter(o=>o.d<0).length} turun, dan ${RW.filter(o=>o.d===0).length} tetap.`;
+
+/* 11. tabel */
+const COLS=[["n","Nama OPD"],["k","Kategori"],["p","Pagu"],["r","Realisasi"],["keu","% Keuangan"],["f","% Fisik"],["st","Status"]];
+$("#ch").innerHTML=["all","Dinas","Badan","Sekretariat","Kecamatan"].map(k=>`<button class="btn ${k==="all"?"on":""}" data-k="${k}" style="padding:7px 12px">${k==="all"?"Semua":k}</button>`).join(" ");
+function s11(){const t=TG[cp],qq=q.toLowerCase(),v=(o,k)=>k==="p"||k==="r"||k==="keu"?o[cp][k]:k==="f"?(o[cp].f??-1):k==="st"?o[cp].keu:o[k];
+ const r=ALL.filter(o=>(filt==="all"||o.k===filt)&&o.n.toLowerCase().includes(qq)).sort((a,b)=>sk==="n"||sk==="k"?a[sk].localeCompare(b[sk],"id")*dir:(v(a,sk)-v(b,sk))*dir);
+ $("#oh").innerHTML=COLS.map(([k,l])=>`<th data-k="${k}">${l}${sk===k?(dir>0?" ▲":" ▼"):""}</th>`).join("");
+ $("#ob").innerHTML=r.map(o=>{const x=o[cp],s=st(x.keu,t);return `<tr><td>${o.n}</td><td style="text-align:right">${o.k}</td><td>${fm(x.p)}</td><td>${fm(x.r)}</td><td style="color:${COL[s]};font-weight:800">${p1(x.keu)}</td><td>${x.f==null?"—":p1(x.f)}</td><td style="color:${COL[s]};font-weight:700">${LB[s]}</td></tr>`}).join("")||`<tr><td colspan="7">Tidak ada yang cocok.</td></tr>`;$("#cn").textContent=r.length+" OPD · "+PL[cp]}
+$("#q").oninput=e=>{q=e.target.value;s11()};
+$("#ch").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#ch button").forEach(x=>x.classList.toggle("on",x===b));filt=b.dataset.k;s11()};
+$("#oh").onclick=e=>{const t=e.target.closest("th");if(!t)return;const k=t.dataset.k;if(sk===k)dir*=-1;else{sk=k;dir=k==="n"||k==="k"?1:-1}s11()};
+
+/* 12-13. poin kunci & catatan */
+const bn=[...BIG].sort((a,b)=>b.nov.keu-a.nov.keu),ktg=["Dinas","Badan","Sekretariat","Kecamatan"].map(k=>{const a=ALL.filter(o=>o.k===k);return{k,v:a.reduce((s,o)=>s+o.nov.r,0)/a.reduce((s,o)=>s+o.nov.p,0)*100}}).sort((a,b)=>b.v-a.v);
+$("#kp").innerHTML=[`Realisasi keuangan s.d. November: <b>${p1(TOT.nov.K)}</b> (${cm(TOT.nov.R)} dari ${cm(TOT.nov.P)}), target <b>${p2(TG.nov)}</b>, selisih ${pp(TOT.nov.K-TG.nov)}.`,`Sejak Juni (${p1(TOT.jun.K)}), serapan naik setiap bulan. Lonjakan terbesar: <b>${PL[gp.m]}</b> (${pp(gp.d)}).`,`<b>${TOT.nov.c.ok}</b> OPD sesuai target, <b>${TOT.nov.c.warn}</b> agak lambat, <b>${TOT.nov.c.bad}</b> tertinggal (Juni: ${TOT.jun.c.bad} tertinggal).`,`Kategori tertinggi: <b>${ktg[0].k}</b> (${p1(ktg[0].v)}); terendah: <b>${ktg[3].k}</b> (${p1(ktg[3].v)}).`,`Terserap tertinggi (pagu > Rp1 M): <b>${bn[0].n}</b> (${p1(bn[0].nov.keu)}). Paling tertinggal: <b>${bn[bn.length-1].n}</b> (${p1(bn[bn.length-1].nov.keu)}).`,`Total pagu berubah ${sc(dT)} dari Juni ke November; perubahan terbesar pada <b>${RS[0].n}</b> (${sc(RS[0].d)}).`].map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join("");
+$("#mt").innerHTML=[`<b>Sumber:</b> rekapitulasi Laporan Realisasi Fisik dan Keuangan seluruh OPD Kabupaten Tulungagung, data s.d. Juni, Juli, Agustus, September, Oktober, dan November 2026.`,`<b>%Keuangan</b> = Realisasi ÷ Pagu × 100. <b>Target</b> adalah patokan linier: Juni 50%, Juli 58,33%, Agustus 66,67%, September 75%, Oktober 83,33%, November 91,67%.`,`<b>Status:</b> sesuai target jika selisih ≤ 10 poin, agak lambat 10–30 poin, tertinggal lebih dari 30 poin di bawah target bulan itu.`,`<b>%Fisik</b> diambil apa adanya dari laporan; rata-rata fisik dihitung sederhana (tidak dibobot pagu). Kecamatan Tanggunggunung dan Kecamatan Tulungagung pada September menggunakan data fisik hasil koreksi (62% dan 60%).`,`<b>Angka rupiah</b> pada slide dipadatkan (M = miliar, T = triliun); angka lengkap ada di tabel data.`].map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join("");
+
+function setP(m){cp=m;$$(".pseg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));s2();s3();s6();s7();s8();s9();s11()}
+
+/* ====== DECK ENGINE ====== */
+const SL=$$(".slide");let cur=0;$("#tt").textContent=SL.length;
+$("#dots").innerHTML=SL.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+$("#ovg").innerHTML=SL.map((s,i)=>`<button data-i="${i}"><b>${i+1}</b>${s.dataset.title}</button>`).join("");
+function go(n){cur=Math.max(0,Math.min(SL.length-1,n));SL.forEach((s,i)=>{s.classList.toggle("on",i===cur);s.classList.toggle("prev",i<cur);if(i===cur)s.scrollTop=0});
+ $("#prog").style.width=(cur+1)/SL.length*100+"%";$("#ct").textContent=cur+1;$("#ttl").textContent=SL[cur].dataset.title;
+ $$("#dots i").forEach((d,i)=>d.classList.toggle("on",i===cur));$$("#ovg button").forEach((b,i)=>b.classList.toggle("on",i===cur));
+ $("#pv").style.opacity=cur?1:.4;$("#nx").style.opacity=cur<SL.length-1?1:.4;try{history.replaceState(null,"","#"+(cur+1))}catch(e){}}
+const ov=v=>$("#ov").classList.toggle("on",v);
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#go").onclick=()=>ov(!$("#ov").classList.contains("on"));
+$("#dots").onclick=e=>{const d=e.target.closest("i");if(d)go(+d.dataset.i)};
+$("#ovg").onclick=e=>{const b=e.target.closest("button");if(b){go(+b.dataset.i);ov(false)}};
+$("#fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+addEventListener("keydown",e=>{if(/INPUT/.test(e.target.tagName))return;const k=e.key;
+ if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();go(cur+1)}else if(k==="ArrowLeft"||k==="PageUp")go(cur-1);else if(k==="Home")go(0);else if(k==="End")go(SL.length-1);else if(k==="g"||k==="G")ov(!$("#ov").classList.contains("on"));else if(k==="f"||k==="F")$("#fs").click();else if(k==="Escape")ov(false)});
+let tx=null,ty=null;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+
+setP("nov");go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
